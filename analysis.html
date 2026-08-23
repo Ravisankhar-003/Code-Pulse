@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SyncCode | AI Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-animated">
+
+<header class="glass nav">
+    <h1 class="logo">Sync<span class="highlight">Code</span></h1>
+    <div class="nav-links">
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="#" class="nav-link active ai-btn">AI Analysis ✨</a>
+        <a href="index.html" class="btn-outline">New Search</a>
+    </div>
+</header>
+
+<main>
+    <section class="cards" style="margin-bottom: 30px;">
+        <div class="glass card">
+            <h3>Top Strength</h3>
+            <p id="top-strength" class="metric highlight">Loading</p>
+        </div>
+
+        <div class="glass card">
+            <h3>Biggest Weakness</h3>
+            <p id="biggest-weakness" class="metric text-muted" style="color: #ff758f;">Loading</p>
+        </div>
+    </section>
+
+    <!-- Console / AI Box -->
+    <section class="panel glass" style="max-width: 800px; position: relative;">
+        <!-- decorative glow dot -->
+        <div class="ai-status-dot"></div>
+        <h2 style="display: flex; align-items: center; justify-content: space-between;">
+            SyncCode AI Engine
+            <span style="font-size: 14px; color: var(--text-muted); font-family: 'Inter'; font-weight: normal;">Analyzing Profile...</span>
+        </h2>
+        
+        <div class="ai-console">
+            <p id="ai-writer"></p>
+        </div>
+        
+    </section>
+</main>
+
+<script src="config.js"></script>
+<script src="analysis.js"></script>
+
+</body>
+</html>

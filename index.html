@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SyncCode - Track your LeetCode and Codeforces progress in one unified dashboard.">
+    <title>SyncCode | AI Coding Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-animated">
+
+    <!-- GLOBAL NAV -->
+    <header class="glass nav hidden" id="main-nav">
+        <h2 class="logo" style="margin: 0;">Sync<span class="highlight">Code</span></h2>
+        <div class="nav-links">
+            <a href="#" onclick="showView('dashboard'); return false;" class="nav-link" id="nav-dashboard">Dashboard</a>
+            <a href="#" onclick="showView('analysis'); return false;" class="nav-link ai-btn" id="nav-analysis">AI Analysis ✨</a>
+            <a href="#" onclick="showView('home'); return false;" class="btn-outline">New Search</a>
+        </div>
+    </header>
+
+    <!-- HOME VIEW -->
+    <main id="home-view" class="hero view">
+        <h1 class="title" style="margin-bottom: 20px;">Sync Your Coding Journey</h1>
+        <p class="subtitle">LeetCode + Codeforces Global Analyzer</p>
+        <div class="card3d">
+            <input id="lc_user" placeholder="LeetCode Username">
+            <input id="cf_user" placeholder="Codeforces Username">
+            <p id="error-msg" class="error-msg"></p>
+            <button onclick="startApp()" id="start-btn">Analyze Profile</button>
+        </div>
+    </main>
+
+    <!-- DASHBOARD VIEW -->
+    <main id="dashboard-view" class="view hidden">
+        <section class="cards">
+            <div class="glass card">
+                <h3>Total Solved</h3>
+                <p id="total" class="metric">...</p>
+            </div>
+            <div class="glass card">
+                <h3>LeetCode</h3>
+                <p id="lc" class="metric">...</p>
+                <div class="difficulty-container">
+                    <div class="diff-item"><span class="diff-label">Easy</span><span id="lc-easy" class="diff-val diff-easy">0</span></div>
+                    <div class="diff-item"><span class="diff-label">Med</span><span id="lc-medium" class="diff-val diff-medium">0</span></div>
+                    <div class="diff-item"><span class="diff-label">Hard</span><span id="lc-hard" class="diff-val diff-hard">0</span></div>
+                </div>
+            </div>
+            <div class="glass card">
+                <h3>Codeforces</h3>
+                <p id="cf" class="metric">...</p>
+            </div>
+            <div class="glass card rank-card">
+                <h3>Rank Tier</h3>
+                <p id="rank" class="metric rank-badge">Loading</p>
+            </div>
+        </section>
+
+        <!-- LANGUAGES BREAKDOWN PANEL -->
+        <section class="panel glass" id="languages-panel">
+            <h2>Languages Breakdown</h2>
+            <div id="languages-grid" class="languages-grid">
+                <div class="loading-state">Syncing programming language statistics...</div>
+            </div>
+        </section>
+
+        <section class="panel glass">
+            <h2>Recent Accepted Problems</h2>
+            <div id="filters-container" class="filters-container"></div>
+            <ul id="list" class="problems-list">
+                <li class="loading-state">Fetching your genius submissions...</li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- AI ANALYSIS VIEW -->
+    <main id="analysis-view" class="view hidden">
+        <section class="cards" style="margin-bottom: 30px;">
+            <div class="glass card" style="flex: 1; align-items: flex-start; justify-content: flex-start; text-align: left;">
+                <h3 style="margin-bottom: 5px;">Data Synced</h3>
+                <div id="ai-stats" style="color: var(--text-muted); font-size: 14px; margin-bottom: 15px; line-height: 1.6;">
+                    Total problems: 0<br/>Waiting for fetch session...
+                </div>
+                <button id="run-ai-btn" onclick="runGeminiAnalysis()" style="width: 100%; display: flex; justify-content: center; align-items: center; gap: 8px;">
+                    Run Deep Analysis <span>✨</span>
+                </button>
+            </div>
+            
+            <div class="glass card" style="flex: 1; align-items: flex-start; justify-content: flex-start; text-align: left;">
+                <h3 style="margin-bottom: 5px;">API Key Setup</h3>
+                <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 10px;">Optional: Provide your own Gemini API Key (stored in browser local storage only, safe for GitHub).</p>
+                <div style="display: flex; gap: 8px; width: 100%;">
+                    <input id="custom-api-key" type="password" placeholder="AIzaSy..." style="flex: 1; font-size: 13px; padding: 8px 12px;">
+                    <button onclick="saveCustomApiKey()" style="padding: 8px 14px; font-size: 13px;">Save</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Console / AI Box -->
+        <section class="panel glass" style="max-width: 800px; position: relative; margin-top: 10px;">
+            <div class="ai-status-dot" id="ai-status-dot"></div>
+            <h2 style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px;">
+                Gemini Intelligence Report
+                <span id="ai-status-text" style="font-size: 14px; color: var(--text-muted); font-family: 'Inter'; font-weight: normal;">Idle...</span>
+            </h2>
+            <div class="ai-console">
+                <p id="ai-writer">Click 'Run Deep Analysis' to begin the personalized assessment.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="app.js?v=fast_v4"></script>
+</body>
+</html>

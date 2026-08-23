@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SyncCode Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-animated">
+
+<header class="glass nav">
+    <h1 class="logo">Sync<span class="highlight">Code</span></h1>
+    <div class="nav-links">
+        <a href="#" class="nav-link active">Dashboard</a>
+        <a href="analysis.html" class="nav-link ai-btn" id="ai-link">AI Analysis ✨</a>
+        <a href="index.html" class="btn-outline">New Search</a>
+    </div>
+</header>
+
+<main>
+    <section class="cards">
+        <div class="glass card">
+            <h3>Total Solved</h3>
+            <p id="total" class="metric">...</p>
+        </div>
+
+        <div class="glass card">
+            <h3>LeetCode</h3>
+            <p id="lc" class="metric">...</p>
+        </div>
+
+        <div class="glass card">
+            <h3>Codeforces</h3>
+            <p id="cf" class="metric">...</p>
+        </div>
+
+        <div class="glass card rank-card">
+            <h3>Rank</h3>
+            <p id="rank" class="metric rank-badge">Loading</p>
+        </div>
+    </section>
+
+    <section class="panel glass">
+        <h2>Recent Accepted Problems</h2>
+         
+        <div id="filters-container" class="filters-container">
+       
+        </div>
+
+        <ul id="list" class="problems-list">
+            <li class="loading-state">Fetching your genius submissions...</li>
+        </ul>
+    </section>
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
